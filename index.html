@@ -169,7 +169,8 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 <section class="band hide" id="vidSec" style="background:var(--bg)">
  <div class="wrap">
   <h2>Us, in motion</h2>
-  <p>Tap play. Sound on.</p>
+  <p>Tap any video. Our song plays along.</p>
+  <button id="musicBtn" aria-pressed="false">&#9835; Play our song</button>
   <div class="vids" id="vids"></div>
  </div>
 </section>
@@ -361,7 +362,15 @@ if(PHOTOS.length){
 
 if(VIDEOS.length){
  $('vidSec').classList.remove('hide');
- $('vids').innerHTML = VIDEOS.map(([f,c])=>`<figure><video src="${esc(f)}" controls playsinline preload="metadata"></video><figcaption>${esc(c)}</figcaption></figure>`).join('');
+ $('vids').innerHTML = VIDEOS.map(([f,c])=>`<figure><video src="${esc(f)}" controls playsinline muted preload="metadata"></video><figcaption>${esc(c)}</figcaption></figure>`).join('');
+ /* Background music: uses song.mp3 if you add one next to index.html, otherwise the music-box track. */
+ const music = new Audio('musicbox.mp3'); music.loop = true; music.volume = .8;
+ fetch('song.mp3', {method:'HEAD'}).then(r=>{ if(r.ok){ music.src = 'song.mp3'; } }).catch(()=>{});
+ const btn = $('musicBtn');
+ const setBtn = on => { btn.innerHTML = on ? '&#10074;&#10074; Pause our song' : '&#9835; Play our song'; btn.setAttribute('aria-pressed', on); };
+ const playMusic = () => { if(music.paused){ music.play().then(()=>setBtn(true)).catch(()=>{}); } };
+ btn.onclick = () => { if(music.paused) playMusic(); else { music.pause(); setBtn(false); } };
+ document.querySelectorAll('#vids video').forEach(v=>{ v.muted = true; v.addEventListener('play', playMusic); });
 }
 
 /* Each option has its own line: the right one gets the win text, every wrong one a unique roast. */

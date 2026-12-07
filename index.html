@@ -363,9 +363,8 @@ if(PHOTOS.length){
 if(VIDEOS.length){
  $('vidSec').classList.remove('hide');
  $('vids').innerHTML = VIDEOS.map(([f,c])=>`<figure><video src="${esc(f)}" controls playsinline muted preload="metadata"></video><figcaption>${esc(c)}</figcaption></figure>`).join('');
- /* Background music: uses song.mp3 if you add one next to index.html, otherwise the music-box track. */
- const music = new Audio('musicbox.mp3'); music.loop = true; music.volume = .8;
- fetch('song.mp3', {method:'HEAD'}).then(r=>{ if(r.ok){ music.src = 'song.mp3'; } }).catch(()=>{});
+ /* Background music: song.mp3 sits next to index.html */
+ const music = new Audio('song.mp3'); music.loop = true; music.volume = .8;
  const btn = $('musicBtn');
  const setBtn = on => { btn.innerHTML = on ? '&#10074;&#10074; Pause our song' : '&#9835; Play our song'; btn.setAttribute('aria-pressed', on); };
  const playMusic = () => { if(music.paused){ music.play().then(()=>setBtn(true)).catch(()=>{}); } };

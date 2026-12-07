@@ -90,15 +90,6 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
  </div>
 </section>
 
-<!-- ============ TERMINAL BOOT ============ -->
-<style>
-#term{position:fixed;inset:0;z-index:20;background:#0c0410;color:#7dffb0;font:15px/1.7 "JetBrains Mono",monospace;padding:28px max(5vw,18px);overflow:auto}
-#term .err{color:var(--gold)}#term .hi{color:var(--pink)}
-#term button{margin-top:22px;font-family:Nunito}
-.cursor{display:inline-block;width:9px;height:18px;background:#7dffb0;vertical-align:middle;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-</style>
-<div id="term" class="hide" aria-live="polite"><pre id="tout" style="white-space:pre-wrap;margin:0"></pre><span class="cursor"></span><div id="tgo" class="hide"><button id="openBtn">Open your gift</button></div></div>
 
 <main id="gift" class="hide">
 
@@ -524,19 +515,9 @@ const lines = [
 let booted = false;
 function boot(){
  if(booted) return; booted = true;
- $('lock').classList.add('hide'); $('term').classList.remove('hide');
- let i = 0; const out = $('tout');
- (function next(){
-  if(i >= lines.length){ $('tgo').classList.remove('hide'); return; }
-  const [t,cl] = lines[i++]; const s = document.createElement('span');
-  if(cl) s.className = cl; s.textContent = t + '\n'; out.appendChild(s);
-  setTimeout(next, 380 + Math.random()*320);
- })();
+ $('lock').classList.add('hide'); $('gift').classList.remove('hide');
+ scrollTo(0,0); setTimeout(()=>burst(200), 300);
 }
-$('openBtn').onclick = ()=>{
- $('term').classList.add('hide'); $('gift').classList.remove('hide');
- scrollTo(0,0); burst(200);
-};
 
 const pad = n=>String(n).padStart(2,'0');
 let timer;

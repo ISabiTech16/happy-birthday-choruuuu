@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Choruuuu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, warm, a little silly — a love letter between two best friends
+   IDEA: two hostel doors facing each other across a corridor, 2016 → 2026
+   PICTURE: her open door (studying under a lamp) and mine (watching), drawn in SVG
+   COLOUR+TYPE: night rose #2b0d22, marigold #ffb627, blush #ff8fab; Fraunces + Nunito + Caveat notes
+   LAYOUT: lock → terminal boot → hero → timeline → album → quiz → reasons → candles → letter */
+:root{color-scheme:dark;--bg:#2b0d22;--bg2:#3c1430;--ink:#fff3f6;--soft:#f3c9d6;--gold:#ffb627;--pink:#ff8fab;--card:#4a1a3c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,6vw,46px)}
+.band{padding:clamp(40px,7vw,88px) max(5vw,18px)}
+.wrap{max-width:900px;margin:0 auto}
+.note{font-family:Caveat,cursive;font-size:24px;color:var(--gold)}
+button{font:800 17px Nunito,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--gold);color:#2b0d22;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ PICTURE (reused): two hostel doors facing each other ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="lamp" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#e89a10"/></radialGradient>
+  <g id="doors">
+   <!-- corridor -->
+   <rect x="0" y="0" width="560" height="320" fill="#3c1430"/>
+   <path d="M0 250 L560 250 L560 320 L0 320z" fill="#22091b"/>
+   <path d="M120 250 L440 250" stroke="#4a1a3c" stroke-width="2"/>
+   <rect x="250" y="24" width="60" height="10" rx="5" fill="#ffe7a3" opacity=".8"/>
+   <!-- my door (left): frame, dark room, door swung open, me peeking -->
+   <rect x="34" y="40" width="150" height="210" fill="#1d0718"/>
+   <rect x="34" y="40" width="150" height="210" fill="none" stroke="#ff8fab" stroke-width="7"/>
+   <path d="M34 40 L72 54 L72 238 L34 250z" fill="#7a2a55"/>
+   <circle cx="64" cy="150" r="4" fill="#ffb627"/>
+   <path d="M118 250 q32-76 64 0z" fill="#ff8fab"/>
+   <circle cx="150" cy="160" r="25" fill="#f3c9d6"/>
+   <path d="M126 156 q-4-38 28-36 q30 4 22 40 q-10-24-50-4z" fill="#22091b"/>
+   <circle cx="160" cy="160" r="3" fill="#2b0d22"/>
+   <circle cx="168" cy="160" r="3" fill="#2b0d22"/>
+   <text x="110" y="34" text-anchor="middle" font-family="Caveat" font-size="22" fill="#f3c9d6">my door</text>
+   <!-- her door (right): frame, lit room, desk, lamp, studying -->
+   <rect x="376" y="40" width="150" height="210" fill="url(#lamp)"/>
+   <rect x="376" y="40" width="150" height="210" fill="none" stroke="#ffb627" stroke-width="7"/>
+   <path d="M526 40 L488 54 L488 238 L526 250z" fill="#a0570a"/>
+   <circle cx="496" cy="150" r="4" fill="#5a2a00"/>
+   <rect x="384" y="196" width="96" height="54" fill="#7a3f00"/>
+   <line x1="460" y1="120" x2="460" y2="196" stroke="#5a2a00" stroke-width="4"/>
+   <path d="M444 120 h32 l-8-20 h-16z" fill="#fff3c4"/>
+   <circle cx="416" cy="150" r="25" fill="#ffd9c2"/>
+   <path d="M390 146 q4-40 30-36 q28 2 24 40 q-10-24-54-4z" fill="#3a1a10"/>
+   <path d="M384 216 q32-60 64 0z" fill="#c2185b"/>
+   <rect x="398" y="186" width="52" height="12" fill="#fff" transform="rotate(-6 424 192)"/>
+   <text x="450" y="34" text-anchor="middle" font-family="Caveat" font-size="22" fill="#ffb627">your door</text>
+   <!-- the thread between -->
+   <path d="M180 160 C 240 110, 320 210, 380 160" stroke="#ffb627" stroke-width="3" stroke-dasharray="6 8" fill="none"/>
+   <text x="280" y="295" text-anchor="middle" font-family="Caveat" font-size="26" fill="#f3c9d6">Newton hostel, 2016</text>
+  </g>
+ </defs>
+</svg>
+
+<!-- ============ LOCK SCREEN ============ -->
+<style>
+#lock{min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 18px;background:radial-gradient(circle at 50% 20%,#4a1a3c,#2b0d22 70%)}
+#lock svg{width:min(520px,92vw);height:auto;border-radius:18px;margin:12px 0 18px}
+.clock{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.clock div{background:var(--card);border-radius:16px;padding:12px 6px;width:78px}
+.clock b{display:block;font:800 34px Fraunces,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--soft)}
+</style>
+<section id="lock">
+ <div>
+  <p class="note">psst… someone made you something</p>
+  <h1 style="font-size:clamp(34px,8vw,56px)">For Miss Swagatika Debata</h1>
+  <svg viewBox="0 0 560 320" role="img" aria-label="Two hostel doors facing each other"><use href="#doors"/></svg>
+  <p>This gift is locked until <b>12:00 AM, 8 December</b>. No peeking, Choruuuu.</p>
+  <div class="clock" aria-live="polite"><div><b id="cH">00</b><span>hours</span></div><div><b id="cM">00</b><span>minutes</span></div><div><b id="cS">00</b><span>seconds</span></div></div>
+  <p style="color:var(--soft);font-size:15px">Keep this page open. It opens itself at midnight.</p>
+ </div>
+</section>
+
+<!-- ============ TERMINAL BOOT ============ -->
+<style>
+#term{position:fixed;inset:0;z-index:20;background:#0c0410;color:#7dffb0;font:15px/1.7 "JetBrains Mono",monospace;padding:28px max(5vw,18px);overflow:auto}
+#term .err{color:var(--gold)}#term .hi{color:var(--pink)}
+#term button{margin-top:22px;font-family:Nunito}
+.cursor{display:inline-block;width:9px;height:18px;background:#7dffb0;vertical-align:middle;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+</style>
+<div id="term" class="hide" aria-live="polite"><pre id="tout" style="white-space:pre-wrap;margin:0"></pre><span class="cursor"></span><div id="tgo" class="hide"><button id="openBtn">Open your gift</button></div></div>
+
+<main id="gift" class="hide">
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{background:linear-gradient(#2b0d22,#3c1430);text-align:center}
+.hero h1{font-size:clamp(40px,10vw,88px);color:var(--gold)}
+.hero h1 em{font-style:normal;color:var(--pink);display:block;font-size:.5em;margin-top:.15em}
+.hero svg{width:min(640px,100%);height:auto;border-radius:22px;margin:18px 0}
+.names{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.names span{background:var(--card);padding:6px 14px;border-radius:999px;font-weight:800;color:var(--soft)}
+</style>
+<section class="band hero">
+ <div class="wrap">
+  <p class="note">8 December · your 26th · 10 years of us</p>
+  <h1>Happy Birthday<em>Miss Swagatika Debata</em></h1>
+  <div class="names"><span>Choruuuu</span><span>Mamuuuuuuu</span><span>My other half</span><span>My No. 1</span></div>
+  <svg viewBox="0 0 560 320" role="img" aria-label="My door facing yours across the hostel corridor"><use href="#doors"/></svg>
+  <p style="max-width:580px;margin:0 auto">It started with me standing at my hostel door, staring across the corridor at the girl who studied harder than anyone. Ten years later, she's my family. Scroll down, birthday girl. This whole page is about you.</p>
+ </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<style>
+.tl{list-style:none;margin:28px 0 0;padding:0 0 0 26px;border-left:3px dashed var(--pink)}
+.tl li{position:relative;margin:0 0 26px;background:var(--card);border-radius:18px;padding:20px 22px}
+.tl li::before{content:"";position:absolute;left:-36px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--bg)}
+.tl .yr{font:700 26px Caveat,cursive;color:var(--gold)}
+.tl h3{margin:0 0 8px;font:800 21px Nunito,sans-serif}
+.tl p{margin:0 0 10px;color:var(--soft)}.tl p:last-child{margin:0}
+.tl img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-top:12px}
+</style>
+<section class="band" style="background:var(--bg)">
+ <div class="wrap">
+  <h2>Our story, so far</h2>
+  <p>Ten years. Two doors, a borrowed phone, a lot of aloo chop, and one girl who never gave up on me.</p>
+  <ol class="tl" id="tl"></ol>
+ </div>
+</section>
+
+<!-- ============ PHOTO ALBUM (shows only when photos are added) ============ -->
+<style>
+.album{background:var(--bg2)}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 26px}
+.pol{flex:0 0 min(300px,78vw);scroll-snap-align:center;background:#fff;color:#2b0d22;padding:12px 12px 16px;border-radius:6px;box-shadow:0 14px 30px #0006}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}
+.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#eee}
+.pol p{margin:10px 0 0;font:700 22px/1.15 Caveat,cursive;text-align:center}
+.anav{display:flex;gap:10px;justify-content:center}
+.anav button{background:var(--card);color:var(--ink)}
+</style>
+<section class="band album hide" id="albumSec">
+ <div class="wrap">
+  <h2>Our album</h2>
+  <p>Swipe through us.</p>
+  <div class="strip" id="strip"></div>
+  <div class="anav"><button id="aPrev" aria-label="Previous photo">‹ Prev</button><button id="aNext" aria-label="Next photo">Next ›</button></div>
+ </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<style>
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px;margin-top:20px}
+.vids figure{margin:0;background:var(--card);border-radius:18px;padding:10px}
+.vids video{width:100%;max-height:520px;border-radius:12px;background:#000;display:block}
+.vids figcaption{font:700 22px Caveat,cursive;color:var(--gold);text-align:center;margin-top:6px}
+</style>
+<section class="band hide" id="vidSec" style="background:var(--bg)">
+ <div class="wrap">
+  <h2>Us, in motion</h2>
+  <p>Tap play. Sound on.</p>
+  <div class="vids" id="vids"></div>
+ </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<style>
+.quiz{background:var(--bg2)}
+.qbox{background:var(--card);border-radius:22px;padding:22px;margin-top:20px}
+.qopts{display:grid;gap:10px;margin-top:14px}
+.qopts button{background:#2b0d22;color:var(--ink);text-align:left;border-radius:14px;padding:12px 16px;height:auto;font-weight:600}
+.qopts button.ok{background:#1f6f4a}.qopts button.no{background:#8c1d3c}
+.roast{min-height:28px;margin-top:12px;font:700 24px/1.25 Caveat,cursive;color:var(--gold)}
+.bar{height:8px;background:#2b0d22;border-radius:9px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--pink);transition:width .4s}
+</style>
+<section class="band quiz">
+ <div class="wrap">
+  <h2>The Best Friend Exam</h2>
+  <p>You topped every exam at Newton. Let's see if you can top this one. Every wrong answer gets its own roast.</p>
+  <div class="qbox">
+   <div class="bar"><i id="qbar" style="width:0"></i></div>
+   <p id="qnum" style="color:var(--soft);margin:0;font-size:14px"></p>
+   <h3 id="qq" style="margin:.3em 0 0;font-size:22px"></h3>
+   <div class="qopts" id="qopts"></div>
+   <div class="roast" id="roast" aria-live="polite"></div>
+   <button id="qnext" class="hide">Next question</button>
+  </div>
+ </div>
+</section>
+
+<!-- ============ REASONS ============ -->
+<style>
+.reason{background:var(--gold);color:#2b0d22;text-align:center}
+.rcard{background:#fff3f6;border-radius:24px;padding:32px 22px;margin:22px auto;max-width:620px;min-height:190px;display:grid;place-items:center;box-shadow:0 14px 0 #c97f00;transition:transform .25s}
+.rcard p{margin:0;font:700 clamp(21px,4.4vw,28px)/1.3 Fraunces,serif}
+.rcard small{display:block;font:800 14px Nunito,sans-serif;color:#c2185b;margin-bottom:10px}
+.reason button{background:#2b0d22;color:var(--gold)}
+</style>
+<section class="band reason">
+ <div class="wrap">
+  <h2>26 reasons you're my No. 1</h2>
+  <p>One for every year you've been on this planet. Tap for the next one.</p>
+  <div class="rcard" id="rcard"><div><small id="rnum"></small><p id="rtext">Ready?</p></div></div>
+  <button id="rbtn">Give me a reason</button>
+ </div>
+</section>
+
+<!-- ============ CANDLES ============ -->
+<style>
+.cake{text-align:center;background:linear-gradient(#3c1430,#2b0d22)}
+.cake svg{width:min(320px,80vw);height:auto;cursor:pointer}
+.flame{transform-origin:center bottom;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.85,1.1)}}
+</style>
+<section class="band cake">
+ <div class="wrap">
+  <h2>Make a wish, Mamuuuu</h2>
+  <p>Close your eyes, make a wish, then tap the cake to blow out the candles.</p>
+  <svg id="cakeSvg" viewBox="0 0 300 260" role="button" tabindex="0" aria-label="Birthday cake, tap to blow out candles">
+   <ellipse cx="150" cy="238" rx="130" ry="16" fill="#1d0718"/>
+   <rect x="40" y="150" width="220" height="86" rx="16" fill="#ff8fab"/>
+   <rect x="40" y="150" width="220" height="22" rx="10" fill="#fff3f6"/>
+   <rect x="70" y="100" width="160" height="56" rx="14" fill="#ffb627"/>
+   <path d="M70 112 q20 18 40 0 q20 18 40 0 q20 18 40 0 q20 18 40 0" stroke="#fff3f6" stroke-width="8" fill="none"/>
+   <text x="150" y="212" text-anchor="middle" font-family="Fraunces" font-weight="800" font-size="34" fill="#2b0d22">26</text>
+   <g id="candles"></g>
+  </svg>
+ </div>
+</section>
+
+<!-- ============ LETTER ============ -->
+<style>
+.letter{background:#fff3f6;color:#2b0d22}
+.paper{max-width:680px;margin:0 auto;background:#fff;border-radius:6px;padding:clamp(24px,5vw,48px);box-shadow:0 20px 50px #0004;background-image:repeating-linear-gradient(#fff 0 33px,#f6d5df 33px 34px)}
+.paper p{font:600 23px/34px Caveat,cursive;margin:0 0 34px}
+.paper .sig{text-align:right;color:#c2185b;font-size:28px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+</style>
+<section class="band letter hide" id="letterSec">
+ <div class="wrap">
+  <h2 style="text-align:center">A letter for you</h2>
+  <div class="paper">
+   <p>My dearest Choruuuu,</p>
+   <p>Do you remember the girl at the door across the corridor who kept looking at you while you studied? That was me, wishing I could study like you and, honestly, wishing I could be your friend. Everyone told me not to be. I'm so glad I never listened.</p>
+   <p>One borrowed phone and one call to your granny, and my whole life changed. You taught me biology (I still hate it, but I loved learning it from you). You traded your bara for my aloo chop. Then you became my person.</p>
+   <p>You checked on me every single day through corona. When Mahi retired and I fell apart, you video called me every day and sent me silly jokes without missing one day. When I got placed, you celebrated louder than I did. When I moved to Bangalore, you made a strange city feel like home. When my heart broke, you held it together for me.</p>
+   <p>And when I got upset and threw tantrums, when I didn't talk to you, when I didn't even want to meet you, you never gave up on me. Not once. If I were in your place, I don't know if I could have done that. You always tried to understand me, every single time.</p>
+   <p>I never had good luck with friends. Sometimes I think God saw me struggling and sent you as an apology for everything that went wrong. You are a daughter to my parents, a sister to my brothers, and the other half of me.</p>
+   <p>At my lowest you stand beside me. At my highest you clap so loud that I never notice who didn't. You make every one of my birthdays feel like a festival. So today, I wanted to make yours feel the same.</p>
+   <p>Happy 26th birthday, Mamuuuuuuu. Here's to ten years, and to every year after this. You're my No. 1, and nothing will ever change that.</p>
+   <p class="sig">Forever yours,<br>Choruuu</p>
+  </div>
+  <p style="text-align:center;margin-top:26px"><button id="again">Throw more confetti</button></p>
+ </div>
+</section>
+</main>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+const UNLOCK = new Date('2026-12-08T00:00:00+05:30').getTime();
+const preview = location.hash === '#preview';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Photos: add files to the photos/ folder and list them here as [file, caption]. */
+const PHOTOS = [
+ ['photos/01.jpg','The pout squad · Feb 2022'],
+ ['photos/02.jpg','Hoodie and red lips · Dec 2022'],
+ ['photos/03.jpg','With the whole family · Feb 2025'],
+ ['photos/04.jpg','Hearts everywhere · Feb 2025'],
+ ['photos/05.jpg','You beauty, in South Indian attire · Feb 2025'],
+ ['photos/06.jpg','Mehendi night · Feb 2025'],
+ ['photos/07.jpg','Matching in blue · Feb 2025'],
+ ['photos/08.jpg','Can\'t stop smiling · Feb 2025'],
+ ['photos/09.jpg','One more, please · Feb 2025'],
+ ['photos/10.jpg','Late-night hugs · Apr 2025'],
+ ['photos/11.jpg','Kanjia Lake, golden hour · Dec 2025'],
+ ['photos/12.jpg','The tightest hug · Dec 2025'],
+ ['photos/13.jpg','Mirror selfie, shopping mode'],
+ ['photos/14.jpg','Café cuddles'],
+ ['photos/15.jpg','Squeezed with love']
+];
+const VIDEOS = [
+ ['videos/01.mp4','Dec 2022'],
+ ['videos/02.mp4','Apr 2025'],
+ ['videos/03.mp4','Feb 2026'],
+ ['videos/04.mp4','Garba night together'],
+ ['videos/05.mp4','Serious menu business'],
+ ['videos/06.mp4','Street-side happiness'],
+ ['videos/07.mp4','Video call days']
+];
+/* Optional: attach a photo to a timeline year, e.g. TL_PHOTOS['2016'] = 'photos/01.jpg' */
+const TL_PHOTOS = {};
+
+const timeline = [
+ ['2016','The girl across the corridor',[
+  'Our hostel rooms at Newton College of +2 Science, Sambalpur faced each other, door to door. From my doorway I would watch you sitting with your books, completely lost in them, and think: how I wish I could study like her.',
+  'The whole college envied you. In class you asked lecturers questions that everyone else called random, but they were always valid. My roommate warned me not to be friends with you. Little did she know how badly I wanted exactly that.']],
+ ['2016','One phone call',[
+  'My parents had come to visit me. You were missing your family, especially your granny, and you were looking for a phone to call home. You asked me, and I handed it over so happily.',
+  'After that call we slowly started talking, and that hostel corridor became the shortest distance in the world.']],
+ ['2016 – 18','Study partners, mess partners',[
+  'We started studying together. You tried so hard to make biology make sense to me (your favourite subject, my absolute hell), and I tried to return the favour with maths.',
+  'At the mess I picked up aloo chop, singda and paneer sabji I never even ate, just for you. On bara days, you brought yours for me, because you never liked it. Somewhere between those plates, without either of us noticing, we became very good friends.']],
+ ['2018','Exams over, numbers exchanged',[
+  '12th exams ended and we left for home, swapping our parents\' phone numbers, with no idea where this friendship would go.',
+  'You went into medical coaching and I started my B.Tech. We talked only once in a while, but whenever we did, we told each other literally everything. You were my No. 1 even then, and I was yours.']],
+ ['2019','The forgotten birthday',[
+  'You are not good with dates, and you forgot my birthday. A few weeks later, when you found out it had already passed, you were so embarrassed.',
+  'You quietly decided it would never happen again. And it never has. Since that year, my birthday has been a festival you plan.']],
+ ['2020','Telegram, corona, and Mahi',[
+  'Even with phones, staying in touch was hard: you weren\'t on WhatsApp and I wasn\'t on Telegram. A few months later I joined Telegram, and finally we started talking regularly.',
+  'Then corona hit. You were one of the very few friends who checked on me every single day, in the middle of your own preparation.',
+  'In August, Mahi retired. You know how mad I am about him, and I was close to depression. You video called me every day, sent me a random joke every single day without fail, and sent me motivational quotes. You did everything you could.']],
+ ['Feb 2021','Bargarh',[
+  'On Valentine\'s Day I came to your home in Bargarh. We were meeting after so long, and it was such a great day. Seeing you in your own home, with your people, felt special.']],
+ ['Aug 2021','The Instagram incident',[
+  'We had promised to open Instagram together, so I never opened it. In August, after your NEET exam, you opened it without me.',
+  'Over such a small thing I got upset and didn\'t talk to you for months. But you being you, you didn\'t give up on me, and you made sure everything got sorted.']],
+ ['2022','Your loudest cheer',[
+  'In October I got placed at Wipro, and you celebrated as if it was your own first job. You started MBBS at KIIT the same year.',
+  'Work and medical college kept us both busy, yet you made sure we stayed in touch regularly.']],
+ ['2023','Bangalore',[
+  'Then boom, my job location was Bangalore. In my very first week there, you ordered me beautiful, cozy bedsheets and pillow covers so a new city would feel like home, and so many more things after that.']],
+ ['Dec 2023','The big misunderstanding, and BBSR',[
+  'Later that year we had a major misunderstanding. When I came home in November, I didn\'t even want to meet you, no matter how many times you asked.',
+  'Then in December, on my way to Puri, I met you in Bhubaneswar, and the moment we met, everything got clarified. No matter how many tantrums I throw, you handle them and try to see things from my side. If I were in your place, I would have given up easily. You never did.']],
+ ['2024','Closer again',[
+  'I came home to work from home, and we finally got to meet each other much more often. No more phone-only friendship.']],
+ ['2025','The countdown, and the healing',[
+  'For my birthday you made a 10-day countdown, with a gift waiting for me every single day.',
+  'And in June, when I went through my breakup, you made sure I healed and learned to cope with it.']],
+ ['2026','Blessings from the old age home',[
+  'On my birthday you did something nobody could have expected: you went to an old age home with food and cake, celebrated my birthday with them, and asked them to bless me.']],
+ ['8 Dec 2026','Today, your 26th',[
+  'Ten years of every high and every low. You\'re family now: a daughter to my parents and a sister to both my brothers.',
+  'I\'ve had bad experiences with friends, and having you feels like God saw me struggling and sent you as an apology. Happy birthday, my other half.']]
+];
+$('tl').innerHTML = timeline.map(([y,h,ps])=>`<li><div class="yr">${esc(y)}</div><h3>${esc(h)}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}${TL_PHOTOS[y]?`<img src="${esc(TL_PHOTOS[y])}" alt="${esc(h)}" loading="lazy">`:''}</li>`).join('');
+
+if(PHOTOS.length){
+ $('albumSec').classList.remove('hide');
+ $('strip').innerHTML = PHOTOS.map(([f,c])=>`<figure class="pol" style="margin:0"><img src="${esc(f)}" alt="${esc(c)}" loading="lazy"><p>${esc(c)}</p></figure>`).join('');
+ const step = d => { const s = $('strip'); s.scrollBy({left: d * (s.firstElementChild.offsetWidth + 22), behavior:'smooth'}); };
+ $('aPrev').onclick = () => step(-1); $('aNext').onclick = () => step(1);
+ $('strip').tabIndex = 0;
+ $('strip').onkeydown = e => { if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); };
+}
+
+if(VIDEOS.length){
+ $('vidSec').classList.remove('hide');
+ $('vids').innerHTML = VIDEOS.map(([f,c])=>`<figure><video src="${esc(f)}" controls playsinline preload="metadata"></video><figcaption>${esc(c)}</figcaption></figure>`).join('');
+}
+
+/* Each option has its own line: the right one gets the win text, every wrong one a unique roast. */
+const quiz = [
+ ['Where were our hostel rooms in 2016?', 1, [
+  ['Next to each other','Next to each other? Then how was I staring at you all day, through the wall?'],
+  ['Door to door, facing each other','Door to door! I literally stood there admiring you every day. How did you not notice?'],
+  ['On different floors','Different floors? Ma\'am, I was not climbing stairs just to watch you study.'],
+  ['In different hostels','Different hostels?! Your topper brain clearly skipped this chapter.']]],
+ ['What did you ask me for, the day it all started?', 2, [
+  ['My chemistry notes','Notes? YOU were the one with the notes. I was the one with the phone.'],
+  ['A pen','A pen? Our friendship deserves a better origin story than stationery.'],
+  ['My phone, to call home','My phone! Your granny call is the reason we\'re friends. Thank you, Granny.'],
+  ['My biology book','My biology book? You would never ask ME for biology. Be serious.']]],
+ ['What did I bring you from the mess?', 1, [
+  ['Rasagola','Rasagola? Even I was not THAT generous.'],
+  ['Aloo chop, singda & paneer sabji','Aloo chop, singda AND paneer. Premium delivery service, madam.'],
+  ['Dal and rice','Dal and rice? Who smuggles dal out of a hostel mess? Think, doctor madam.'],
+  ['Nothing, I ate it all myself','Excuse me, I never ate those. They were ALL yours, always.']]],
+ ['And what did you bring me in return?', 0, [
+  ['Bara','Bara! The best trade deal in Sambalpur history.'],
+  ['Puri','Puri? Even the mess cook knows the answer to this one.'],
+  ['Ice cream','Ice cream in a hostel mess? Which hostel were YOU living in?'],
+  ['Your biology notes','Biology notes as a return gift? Cruel. Just cruel.']]],
+ ['Whose retirement in August 2020 broke me?', 2, [
+  ['Sachin','Sachin retired in 2013. Wrong year, wrong legend.'],
+  ['Yuvraj','Yuvi is great, but you know exactly who owns my heart. Number 7.'],
+  ['Mahi','MAHI. Captain Cool. And you were my emotional support system.'],
+  ['Kohli','Kohli?! I am going to pretend I did not see you tap that.']]],
+ ['What did you send me in my first week in Bangalore?', 1, [
+  ['A plant','A plant? I would have killed it in a week and you know it.'],
+  ['Cozy bedsheets & pillow covers','Bedsheets and pillow covers. That room felt like home because of you.'],
+  ['A cake','A cake lasts one evening. What you sent lasted my whole stay.'],
+  ['A teddy bear','A teddy bear? Cute guess, but you were far more practical than that.']]],
+ ['Where did you celebrate my 2026 birthday?', 2, [
+  ['A café','A café? You don\'t do ordinary, remember?'],
+  ['Puri beach','Puri? That was my December 2023 trip, not this. Nice try.'],
+  ['An old age home','With the grandmas and grandpas, collecting blessings for me. Legend.'],
+  ['My house','My house? Too easy for you. You went way bigger.']]]
+];
+let qi = 0, score = 0;
+function showQ(){
+ if(qi >= quiz.length){
+  $('qnum').textContent = 'Result';
+  $('qq').textContent = score === quiz.length ? `${score}/${quiz.length}. Topper, as always!` : `${score}/${quiz.length} on the first try. I still love you, though.`;
+  $('qopts').innerHTML = ''; $('roast').textContent = 'You passed. Of course you did. You always do with us.';
+  $('qnext').classList.add('hide'); $('qbar').style.width = '100%'; return;
+ }
+ const [q, , opts] = quiz[qi]; let first = true;
+ $('qnum').textContent = `Question ${qi+1} of ${quiz.length}`;
+ $('qbar').style.width = (qi/quiz.length*100)+'%';
+ $('qq').textContent = q; $('roast').textContent = ''; $('qnext').classList.add('hide');
+ $('qopts').innerHTML = opts.map(([o],i)=>`<button data-i="${i}">${esc(o)}</button>`).join('');
+ $('qopts').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const i = +b.dataset.i, ans = quiz[qi][1], line = quiz[qi][2][i][1];
+  $('roast').textContent = line;
+  if(i === ans){
+   if(first) score++;
+   b.classList.add('ok');
+   $('qopts').querySelectorAll('button').forEach(x=>x.disabled=true);
+   $('qnext').classList.remove('hide'); burst(40);
+  } else {
+   first = false; b.classList.add('no'); b.disabled = true;
+  }
+ });
+}
+$('qnext').onclick = ()=>{ qi++; showQ(); };
+showQ();
+
+const reasons = [
+ 'You let a shy girl from the room across the corridor become your friend, when everyone said she shouldn\'t.',
+ 'You ask the questions others call random, and they always turn out to be the right ones.',
+ 'You made biology, my worst nightmare, something I could actually survive.',
+ 'You saved your bara for me on every bara day at the mess.',
+ 'Your heart is so full of family. Missing your granny is literally how we began.',
+ 'Distance never moved me from No. 1 in your life, not through coaching, not through B.Tech.',
+ 'We tell each other literally everything, and nothing ever gets judged.',
+ 'Through corona you checked on me every single day, while chasing your own dream.',
+ 'You never laughed at my madness for Mahi. You took my heartbreak seriously.',
+ 'You sent me a new joke every single day until I started smiling again.',
+ 'Every time I visit your home, you make me feel like I am in my own house.',
+ 'You choose peace over ego. After every fight, you are the one who builds the bridge back.',
+ 'You celebrate my wins like they are your own. My Wipro offer was your party too.',
+ 'You can take care of me from hundreds of kilometres away. Bangalore felt like home because of you.',
+ 'You try to see things from my point of view, every single time.',
+ 'One forgotten birthday, and you turned it into a lifelong promise you have never broken.',
+ 'You plan surprises like a full-time event manager. That 10-day countdown still makes me cry.',
+ 'Your kindness reaches strangers. You fed an old age home and asked them to bless me.',
+ 'When my heart broke, you stayed until it healed.',
+ 'My parents call you their daughter, and they mean every word.',
+ 'You always include me in your family celebrations, from Nuakhai to Moon dada\'s wedding and every function in between.',
+ 'At my highest you clap so loud that I never notice who didn\'t.',
+ 'After all my bad experiences with friends, God saw me struggling and sent you to me as an apology.',
+ 'You are the hardest-working person I know. That sheer concentration I saw in 2016 never left you.',
+ 'You make me want to be better. I wanted to be like you then, and I still do.',
+ 'Ten years from hostel to hospital and office, and you still feel like home.'
+];
+let ri = 0;
+$('rbtn').onclick = ()=>{
+ const c = $('rcard'); c.style.transform = 'rotate(-2deg) scale(.97)';
+ setTimeout(()=>{ c.style.transform=''; }, 180);
+ const i = ri % reasons.length;
+ $('rnum').textContent = `Reason ${i+1} of ${reasons.length}`;
+ $('rtext').textContent = reasons[i];
+ ri++;
+ if(ri === reasons.length){ $('rbtn').textContent = 'Start again'; burst(120); }
+ else if(ri > reasons.length && i === 0){ $('rbtn').textContent = 'Give me a reason'; }
+};
+
+const cx = [100,125,150,175,200];
+$('candles').innerHTML = cx.map(x=>`<g><rect x="${x-5}" y="60" width="10" height="42" rx="3" fill="#fff3f6"/><path class="flame" d="M${x} 36 q10 14 0 24 q-10-10 0-24z" fill="#ffb627"/></g>`).join('');
+let blown = false;
+function blow(){
+ if(blown) return; blown = true;
+ document.querySelectorAll('.flame').forEach((f,i)=>setTimeout(()=>f.style.opacity=0, i*120));
+ setTimeout(()=>{ burst(220); $('letterSec').classList.remove('hide'); $('letterSec').scrollIntoView({behavior:'smooth'}); }, 700);
+}
+$('cakeSvg').onclick = blow;
+$('cakeSvg').onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); blow(); } };
+$('again').onclick = ()=>burst(220);
+
+const cv = $('confetti'), ctx = cv.getContext('2d'); let parts = [], running = false;
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener('resize', size);
+function burst(n){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const cols = ['#ffb627','#ff8fab','#fff3f6','#7dffb0','#c2185b'];
+ for(let i=0;i<n;i++) parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,a:Math.random()*6,c:cols[i%cols.length],w:6+Math.random()*6});
+ if(!running){ running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+ ctx.clearRect(0,0,cv.width,cv.height);
+ parts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.a+=.1; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a); ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2); ctx.restore(); });
+ parts = parts.filter(p=>p.y < cv.height+30);
+ if(parts.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0,0,cv.width,cv.height); }
+}
+
+const lines = [
+ ['$ javac BestFriend.java',''],
+ ['Compiling 10 years of friendship (2016 → 2026)...',''],
+ ['✔ hostel doors facing each other .............. found',''],
+ ['✔ aloo chop ⇄ bara exchange .................. verified',''],
+ ['✔ daily calls after Mahi retired ............. 100% uptime',''],
+ ['✔ misunderstandings resolved ................. all of them',''],
+ ['✔ times Swagatika gave up on me .............. 0','hi'],
+ ['WARNING: friendship too strong, cannot be garbage collected','err'],
+ ['BUILD SUCCESSFUL',''],
+ ['',''],
+ ['$ java BestFriend --name="Miss Swagatika Debata" --age=26','hi'],
+ ['Deploying birthday for Choruuuu...','']
+];
+function boot(){
+ $('lock').classList.add('hide'); $('term').classList.remove('hide');
+ let i = 0; const out = $('tout');
+ (function next(){
+  if(i >= lines.length){ $('tgo').classList.remove('hide'); return; }
+  const [t,cl] = lines[i++]; const s = document.createElement('span');
+  if(cl) s.className = cl; s.textContent = t + '\n'; out.appendChild(s);
+  setTimeout(next, 380 + Math.random()*320);
+ })();
+}
+$('openBtn').onclick = ()=>{
+ $('term').classList.add('hide'); $('gift').classList.remove('hide');
+ scrollTo(0,0); burst(200);
+};
+
+const pad = n=>String(n).padStart(2,'0');
+let timer;
+function tickClock(){
+ const left = UNLOCK - Date.now();
+ if(left <= 0 || preview){ clearInterval(timer); boot(); return; }
+ const s = Math.floor(left/1000);
+ $('cH').textContent = pad(Math.floor(s/3600)); $('cM').textContent = pad(Math.floor(s%3600/60)); $('cS').textContent = pad(s%60);
+}
+tickClock(); timer = setInterval(tickClock, 1000);
+}
+</script>
+</body>
+</html>
